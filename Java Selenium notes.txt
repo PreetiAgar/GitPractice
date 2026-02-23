@@ -1,0 +1,84 @@
+To select 2nd Node of xpath, wrap the xpath with () and write [2]
+ex- (//a[@value='MAA'])[2]
+
+To exclude the notes from selected xpath, you can use not keyword
+ex- //td[not(contains(@class,'abcdefgh'))]
+
+To format/align the code- Ctrl+shift+F
+For Syso ctrl+space+Enter
+
+Need to Practice more of Scroll Into View scenarios
+
+JavascriptExecutor js = (JavascriptExecutor)driver;
+js.executescript("aguments[0].scrollIntoView();",WebElement);
+
+LOCATORS using C#
+using css selector-  tagname[attribute='value']; OR using index- //tagname[@attribute='value']:nth-child(2);
+using xpath-  //tagname[@attribute='value'];    OR using index- //tagname[@attribute='value'][2];
+
+REGULAR EXPRESSIONS
+using CSS selector- tagname[attribute*='value'];
+using xpath- //tagname[contains(@attribute,'value')];
+
+ASSERTION: Assert.AreEqual(expected,actual)
+
+PARENT CHILD TRAVERSE Using CSS: Use space to traverse from parent to child unlike / in xpath
+ex- xpath- classname/tag1/tag2
+CSS- .classname tag1 tag2
+------------------------------------------------------TEST NG--------------------------------------------------
+
+@BeforeSuite--suite level
+@BeforeTest--suite level
+
+@BeforeClass//class level annotation
+@BeforeMethod//class level annotation
+
+@Test   ----------------NOTE: All test cases in the class file will be executed in Alphabetical order of testcase name
+@AfterMethod
+@AfterTest
+@AfterSuite
+
+@Test(groups={"Smoke"})                                               <test name="Regression">
+@include @exclude to be used in XML file 
+@exclude="API.*"									<groups>
+										<run>
+To skip a test inside the class use							<include name="Smoke">
+@Test(enabled="false")										</run>
+To execute a TC before another TC									</groups>							 @Test(dependsOnMethods={'XyzLoan','AbcLoan'})		
+
+To wait for a TC execution for long time-
+@Test(timeOut=4000)
+
+To use parameters in the TC use it above the @Test tag                //You can also use parameters in xml file  
+@Parameters({URL})                                                       <parameter name="URL" value="personalLoan.com"/>
+@Test
+
+If multiple values of datasets is to be used for a particular TC then DATA PROVIDER annotation will be used.
+
+@Test(dataProvider="getData")
+public void MobileSignIn(string username,string password)
+{
+}
+public Object[][] getData(){
+Object[][] data = new Object[3][2]-------------to run the TC 3 times with 2 input values-un and pw
+}
+
+LISTENER Interface
+Adding Listener file name in XMl file is important
+
+We can run both Tests and Methods parallely
+for tests to run parallely define- <suite parallel="tests" name="Suite">
+
+for methods to run in parallel, use "thread-count=5" inside test tag
+<test "thread-count=5" name="Submit Order Test"> 
+
+----------GROUPING------
+If groups tag is mentioned with a run tag then only the specified test will be run and not the ones even if mentioned outside the run tags in testng.xml file
+<groups>                                                                          in test file
+										@Test(groups={"Error Handling"})
+	<run>
+		<include name="Error Handling"/>
+	</run>
+</groups>
+BUT NOTE:Grouping is applicable only for Test methods, so testNG doesnot understand if @BeforeMethod and @AfterMethod should be run or not.
+SO while using grouping, use (alwaysRun=true) for @BeforeMethod and @AfterMethod

@@ -1,0 +1,47 @@
+API Testing Notes:
+
+EndPoint is BaseURL+Resource
+BaseURL/resource/query/pathParameters
+EndPoint can also take parameters
+1.Path Parameter-contains sub-resource name like order id or employee id
+2.Query Parameter-used for sort/filter results-contains ? and =
+
+Headers/Cookies
+these are additional infor required to process the request
+like Authorization/authentication details un and pw which can be given in formats like json or xml
+
+When starting API testing---ask for COntract i.e
+1.BaseURL=https://rahulshettyacademy.com
+2.Resource: /maps/api/place/add/json
+3.Query Parameters: key=qaclick123
+4.Http Method: POST
+5.Sample Body: 
+
+VARIABLES TYPES and their SCOPES---
+1.Global
+2.Collection level
+3.Environment
+4.Data
+5.Local
+Scope of these variable is from Local to Global i.e if an username variable is defined in both Environment and Global level then Env level value takes first preference.
+
+
+ADDING ASSERTIONS IN Postman (uses Chai Syntax)- to add the below code in Test tab
+
+const jsonData = pm.response.json();
+pm.test("Validate status code 200",function()
+{
+	pm.response.to.have.status(200);
+	pm.expect(jsonData).have.property("Msg");
+	pm.expect(jsonData.Msg).to.eql("successfully added");
+});
+
+DYNAMICALLY GENERATE VALUES FROM VARIABLES INTO iNPUT PAYLOAD REQUESTS--to add below code in Pre-request Script tab
+create a global level variable in Environments named companyCode-RS as this will be same across different env.
+create a isbn variable in collection level whose value will be set using below logic
+
+const code=pm.globals.get("companyCode");    //RS
+const val=pm.variables.replaceIn('{{randomInt}}');   //random no. between 1 to 1000
+pm.collectionVariables.set("isbn",code+val);
+
+In the request payload,edit- isbn:
